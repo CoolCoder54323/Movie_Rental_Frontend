@@ -1,22 +1,15 @@
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "./ui/skeleton";
+import MovieDialog from "./MovieDialog";
 
-export default function MovieCard(props: { number: number }) {
-  return (
-    // <ExampleWrapper>
-    <CustomCard index={props.number} />
-    // {/*<CustomCard />*/}
-    // </ExampleWrapper>
-  );
-}
-
-function CustomCard(props: { index: number }) {
+export default function MovieCard(props: { index: number; title?: string }) {
   return (
     <Card
-      className={`relative w-full max-w-sm overflow-hidden pt-0 ${props.index == 1 && "scale-105"} ${props.index == 0 && "scale-110"} cursor-pointer`}
+      className={`relative w-full max-w-sm overflow-hidden pt-0 cursor-pointer border-2`}
     >
       <div className="bg-primary absolute inset-0 z-30 aspect-video opacity-50 mix-blend-color" />
-      <div className="aspect-video w-full flex bg-gray-800 rounded-md justify-center items-center text-fuchsia-200 text-6xl">
-        {props.index + 1}
+      <div className="aspect-video w-full flex bg-gray-800 rounded-md rounded-b-none justify-center items-center text-fuchsia-200 text-6xl">
+        #{props.index + 1}
       </div>
       {/*<img
         src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
@@ -25,9 +18,24 @@ function CustomCard(props: { index: number }) {
         className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
       />*/}
       <CardHeader>
-        <CardTitle>Small Title Movie</CardTitle>
+        {props.title && (
+          <CardTitle className="flex justify-evenly items-center">
+            <span> {props.title}</span>
+            <span>
+              <MovieDialog name={"nick"} />
+            </span>
+          </CardTitle>
+        )}
+        {!props.title && (
+          <div className="grid gap-2">
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-4 w-full" />
+          </div>
+        )}
+
         {/*<CardDescription>{props.index}</CardDescription>*/}
       </CardHeader>
+
       {/*<CardFooter></CardFooter>*/}
     </Card>
   );

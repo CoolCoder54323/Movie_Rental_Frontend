@@ -1,7 +1,14 @@
 import ActorCarousel from "@/components/ActorCarousel";
 import MovieCarousel from "@/components/MovieCarousel";
+import { useEffect, useState } from "react";
 
-function TypographyH1({ text }) {
+interface Actor {
+  first_name: string;
+  last_name: string;
+  total_movies: number;
+}
+
+function TypographyH1({ text }: { text: string }) {
   return (
     <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">
       {text}
@@ -10,6 +17,17 @@ function TypographyH1({ text }) {
 }
 
 export default function Home() {
+  const [topActorsData, setTopActorsData] = useState<Actor[]>();
+
+  useEffect(() => {
+    async function fetchTopActors() {
+      const response = await fetch("/api/actors/top");
+      const { data }: { data: Actor[] } = await response.json();
+      setTopActorsData(data);
+    }
+    fetchTopActors();
+  }, []);
+
   return (
     <div className="flex flex-col flex-1 p-2">
       <div>
@@ -19,7 +37,11 @@ export default function Home() {
       <hr className="my-4" />
       <div>
         <TypographyH1 text={"Top Rated Actors"} />
-        <ActorCarousel />
+        <ActorCarousel
+          data={topActorsData}
+          cardScale={85}
+          cardsShowing={"basis-1/3"}
+        />
       </div>
     </div>
   );

@@ -8,17 +8,44 @@ import {
 
 import ActorCard from "./ActorCard";
 
-export default function MovieCarousel() {
+interface Actor {
+  first_name: string;
+  last_name: string;
+  total_movies: number;
+}
+
+export default function ActorCarousel({
+  data,
+  cardScale,
+  cardsShowing,
+}: {
+  data?: Actor[];
+  cardScale: number;
+  cardsShowing: number;
+}) {
   return (
-    <Carousel className="m-12  h-fit">
-      <CarouselContent>
-        {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index} className="basis-1/3">
-            <div className="p-1">
-              <ActorCard number={index} />
-            </div>
-          </CarouselItem>
-        ))}
+    <Carousel className="px-12 h-fit">
+      <CarouselContent className="">
+        {!data &&
+          Array.from({ length: 5 }).map((_, index) => (
+            <CarouselItem key={index} className={`${cardsShowing}`}>
+              <div className="p-3 ">
+                <ActorCard index={index} scale={cardScale} />
+              </div>
+            </CarouselItem>
+          ))}
+        {data &&
+          data.map((actor, idx) => {
+            return (
+              <CarouselItem key={idx} className={`${cardsShowing}`}>
+                <ActorCard
+                  scale={cardScale}
+                  index={Number(actor.total_movies)}
+                  title={actor.first_name + " " + actor.last_name}
+                />
+              </CarouselItem>
+            );
+          })}
       </CarouselContent>
       <CarouselPrevious />
       <CarouselNext />
