@@ -13,12 +13,12 @@ export default function Home() {
   return (
     <div className="flex flex-col flex-1 p-2">
       <div>
-        <TypographyH1 text={"Top Movies"} />
+        <TypographyH1 text={"Top Rated Movies"} />
         <MovieCarousel />
       </div>
-      <hr />
+      <hr className="my-4" />
       <div>
-        <TypographyH1 text={"Top Actors"} />
+        <TypographyH1 text={"Top Rated Actors"} />
         <ActorCarousel />
       </div>
     </div>

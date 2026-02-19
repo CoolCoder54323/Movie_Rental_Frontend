@@ -7,8 +7,18 @@ import {
 } from "@/components/ui/carousel";
 
 import MovieCard from "./MovieCard";
+import { useEffect, useState } from "react";
 
 export default function MovieCarousel() {
+  [topMoviesData, setTopMoviesData] = useState();
+  useEffect(() => {
+    async function fetchTopMovies() {
+      const response = await fetch("/api/movies/top");
+      const data = await response.json();
+      console.log(data);
+    }
+    fetchTopMovies();
+  }, []);
   return (
     <Carousel className="m-12 h-fit">
       <CarouselContent>
