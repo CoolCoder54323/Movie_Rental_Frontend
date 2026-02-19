@@ -7,15 +7,15 @@ import {
 } from "@/components/ui/carousel";
 
 import MovieCard from "./MovieCard";
+import { type Movie } from "./FullMovieCard";
 import { useEffect, useState } from "react";
 
 export default function MovieCarousel() {
-  const [topMoviesData, setTopMoviesData] = useState();
+  const [topMoviesData, setTopMoviesData] = useState<Movie[]>();
   useEffect(() => {
     async function fetchTopMovies() {
       const response = await fetch("/api/movies/top");
-      const { data }: { data: Array<object> } = await response.json();
-      console.log(data);
+      const { data }: { data: Movie[] } = await response.json();
       setTopMoviesData(data);
     }
     fetchTopMovies();
@@ -35,7 +35,7 @@ export default function MovieCarousel() {
           topMoviesData.map((movie, idx) => {
             return (
               <CarouselItem key={idx} className="basis-1/3">
-                <MovieCard index={idx} title={movie.title} />
+                <MovieCard index={idx} movie={movie} />
               </CarouselItem>
             );
           })}

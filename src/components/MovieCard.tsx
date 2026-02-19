@@ -1,8 +1,9 @@
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "./ui/skeleton";
 import MovieDialog from "./MovieDialog";
+import { type Movie } from "./FullMovieCard";
 
-export default function MovieCard(props: { index: number; title?: string }) {
+export default function MovieCard(props: { index: number; movie?: Movie }) {
   return (
     <Card
       className={`relative w-full max-w-sm overflow-hidden pt-0 cursor-pointer border-2`}
@@ -18,15 +19,15 @@ export default function MovieCard(props: { index: number; title?: string }) {
         className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
       />*/}
       <CardHeader>
-        {props.title && (
+        {props.movie && (
           <CardTitle className="flex justify-evenly items-center">
-            <span> {props.title}</span>
+            <span>{props.movie.title}</span>
             <span>
-              <MovieDialog name={"nick"} />
+              <MovieDialog movie={props.movie} />
             </span>
           </CardTitle>
         )}
-        {!props.title && (
+        {!props.movie && (
           <div className="grid gap-2">
             <Skeleton className="h-4 w-3/4" />
             <Skeleton className="h-4 w-full" />

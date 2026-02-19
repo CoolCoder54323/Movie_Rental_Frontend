@@ -1,12 +1,9 @@
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Field,
-  FieldDescription,
   FieldGroup,
   FieldLabel,
   FieldLegend,
-  FieldSeparator,
   FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -18,12 +15,48 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Search02FreeIcons as searchIco } from "@hugeicons/core-free-icons";
 
-export function FieldDemo() {
+const SAKILA_GENRES = [
+  "Action",
+  "Animation",
+  "Children",
+  "Classics",
+  "Comedy",
+  "Documentary",
+  "Drama",
+  "Family",
+  "Foreign",
+  "Games",
+  "Horror",
+  "Music",
+  "New",
+  "Sci-Fi",
+  "Sports",
+  "Travel",
+];
+
+interface FieldDemoProps {
+  actor: string;
+  genre: string;
+  onActorChange: (value: string) => void;
+  onGenreChange: (value: string) => void;
+  onActorSearch: () => void;
+  onGenreSearch: (value: string) => void;
+}
+
+export function FieldDemo({
+  actor,
+  genre,
+  onActorChange,
+  onGenreChange,
+  onActorSearch,
+  onGenreSearch,
+}: FieldDemoProps) {
   return (
     <div className="w-full max-w-md">
-      <form>
+      <form onSubmit={(e) => e.preventDefault()}>
         <FieldGroup>
           <FieldSet>
             <FieldLegend>Advanced Search</FieldLegend>
@@ -31,27 +64,47 @@ export function FieldDemo() {
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="actorSearch">Search by Actor</FieldLabel>
-                <Input id="actorSearch" placeholder="Actor" />
+                <div className="flex gap-2">
+                  <Input
+                    id="actorSearch"
+                    placeholder="Actor name..."
+                    value={actor}
+                    onChange={(e) => onActorChange(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && onActorSearch()}
+                  />
+                  <Button
+                    type="button"
+                    className="h-10 w-10 shrink-0"
+                    onClick={onActorSearch}
+                  >
+                    <HugeiconsIcon icon={searchIco} strokeWidth={2} />
+                  </Button>
+                </div>
               </Field>
+
               <Field>
-                <FieldLabel htmlFor="checkout-exp-month-ts6">
-                  Search by Genre
-                </FieldLabel>
-                <Select defaultValue="">
-                  <SelectTrigger id="checkout-exp-month-ts6">
-                    <SelectValue placeholder="select..." />
+                <FieldLabel>Search by Genre</FieldLabel>
+                <Select
+                  value={genre}
+                  onValueChange={(val) => {
+                    onGenreChange(val);
+                    onGenreSearch(val);
+                  }}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select genre..." />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="01">Action</SelectItem>
-                      <SelectItem value="02">Whhatever</SelectItem>
-                      <SelectItem value="03">SCifi</SelectItem>
-                      <SelectItem value="04">04</SelectItem>
+                      {SAKILA_GENRES.map((g) => (
+                        <SelectItem key={g} value={g}>
+                          {g}
+                        </SelectItem>
+                      ))}
                     </SelectGroup>
                   </SelectContent>
                 </Select>
               </Field>
-              <div className="grid grid-cols-3 gap-4"></div>
             </FieldGroup>
           </FieldSet>
         </FieldGroup>

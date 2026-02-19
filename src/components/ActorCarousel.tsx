@@ -21,7 +21,7 @@ export default function ActorCarousel({
 }: {
   data?: Actor[];
   cardScale: number;
-  cardsShowing: number;
+  cardsShowing: string;
 }) {
   return (
     <Carousel className="px-12 h-fit">
