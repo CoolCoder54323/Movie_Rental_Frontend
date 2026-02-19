@@ -12,9 +12,12 @@ export default function MovieCard(props: { number: number }) {
 function CustomCard(props: { index: number }) {
   return (
     <Card
-      className={`relative w-full max-w-sm overflow-hidden pt-0 ${props.index == 1 && "scale-103"} ${props.index == 0 && "scale-107"}`}
+      className={`relative w-full max-w-sm overflow-hidden pt-0 hover cursor-pointer`}
+      onClick={() => {
+        console.log("CLICKEd");
+      }}
     >
-      <div className="bg-primary absolute inset-0 z-30 aspect-video opacity-50 mix-blend-color" />
+      <div className="bg-primary absolute inset-0 z-30 aspect-video opacity-50 mix-blend-color " />
 
       <img
         src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"

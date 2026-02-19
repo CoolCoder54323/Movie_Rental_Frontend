@@ -12,7 +12,7 @@ export default function MovieCard(props: { number: number }) {
 function CustomCard(props: { index: number }) {
   return (
     <Card
-      className={`relative w-full max-w-sm overflow-hidden pt-0 ${props.index == 1 && "scale-105"} ${props.index == 0 && "scale-110"}`}
+      className={`relative w-full max-w-sm overflow-hidden pt-0 ${props.index == 1 && "scale-105"} ${props.index == 0 && "scale-110"} cursor-pointer`}
     >
       <div className="bg-primary absolute inset-0 z-30 aspect-video opacity-50 mix-blend-color" />
 
