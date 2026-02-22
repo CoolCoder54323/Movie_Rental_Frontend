@@ -1,8 +1,10 @@
 import ActorCarousel from "@/components/ActorCarousel";
 import MovieCarousel from "@/components/MovieCarousel";
+import ActorCard from "@/components/ActorCard";
 import { useEffect, useState } from "react";
 
 interface Actor {
+  actor_id: number;
   first_name: string;
   last_name: string;
   total_movies: number;
@@ -10,7 +12,7 @@ interface Actor {
 
 function TypographyH1({ text }: { text: string }) {
   return (
-    <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">
+    <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance mb-10">
       {text}
     </h1>
   );
@@ -39,8 +41,9 @@ export default function Home() {
         <TypographyH1 text={"Top Rated Actors"} />
         <ActorCarousel
           data={topActorsData}
-          cardScale={85}
-          cardsShowing={"basis-1/3"}
+          cardScale={100}
+          cardsShowing={"basis-1/4"}
+          CardComponent={ActorCard}
         />
       </div>
     </div>

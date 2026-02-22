@@ -21,7 +21,7 @@ export default function MovieCarousel() {
     fetchTopMovies();
   }, []);
   return (
-    <Carousel className="m-12 h-fit">
+    <Carousel className="px-12 h-fit">
       <CarouselContent>
         {!topMoviesData &&
           Array.from({ length: 5 }).map((_, index) => (

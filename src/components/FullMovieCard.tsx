@@ -15,6 +15,7 @@ export interface Movie {
   length?: number;
   rental_rate?: number;
   times_rented?: number;
+  actors?: string[];
 }
 
 export default function FullMovieCard({ movie }: { movie?: Movie }) {

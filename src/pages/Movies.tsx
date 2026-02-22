@@ -6,16 +6,10 @@ import { Search02FreeIcons as searchIco } from "@hugeicons/core-free-icons";
 import FullMovieCard, { type Movie } from "@/components/FullMovieCard";
 import { FieldDemo } from "@/components/SearchSettingField";
 import ActorCarousel from "@/components/ActorCarousel";
-import { useEffect, useState } from "react";
-
-interface Actor {
-  first_name: string;
-  last_name: string;
-  total_movies: number;
-}
+import SmallActorCard from "@/components/SmallActorCard";
+import { useState } from "react";
 
 export default function Movies() {
-  const [topActorsData, setTopActorsData] = useState<Actor[]>();
   const [titleSearch, setTitleSearch] = useState("");
   const [actorSearch, setActorSearch] = useState("");
   const [genreSearch, setGenreSearch] = useState("");
@@ -26,21 +20,13 @@ export default function Movies() {
     "idle" | "success" | "error" | "unavailable"
   >("idle");
 
-  useEffect(() => {
-    async function fetchTopActors() {
-      const response = await fetch("/api/actors/top");
-      const { data }: { data: Actor[] } = await response.json();
-      setTopActorsData(data);
-    }
-    fetchTopActors();
-  }, []);
-
   async function search(searchBy: string, term: string) {
     if (!term.trim()) return;
     const response = await fetch(
       `/api/movies/search/${searchBy}/${encodeURIComponent(term)}`,
     );
-    const { data }: { data: Movie[] } = await response.json();
+    const { data } = await response.json();
+    console.log(data);
     setSearchResults(data);
   }
 
@@ -136,17 +122,17 @@ export default function Movies() {
       <div className="flex justify-center items-center flex-col gap-3">
         <FullMovieCard movie={selectedMovie} />
 
-        {rentStatus === "success" && (
+        {rentStatus == "success" && (
           <p className="text-sm text-green-600 font-medium">
             ✓ Rented successfully!
           </p>
         )}
-        {rentStatus === "unavailable" && (
+        {rentStatus == "unavailable" && (
           <p className="text-sm text-yellow-600 font-medium">
             No copies currently available.
           </p>
         )}
-        {rentStatus === "error" && (
+        {rentStatus == "error" && (
           <p className="text-sm text-destructive font-medium">
             Something went wrong. Try again.
           </p>
@@ -159,19 +145,26 @@ export default function Movies() {
         >
           {renting
             ? "Renting..."
-            : rentStatus === "success"
+            : rentStatus == "success"
               ? "Rented!"
               : "Rent"}
         </Button>
       </div>
 
       {/* Bottom right - actor carousel */}
-      <div className="col-span-1 row-span-1 border-1">
-        <ActorCarousel
-          data={topActorsData}
-          cardScale={100}
-          cardsShowing="basis"
-        />
+      <div className="col-span-1 row-span-1 border-1 flex items-center justify-center">
+        <div className="fit heyyy w-full px-2 py-4">
+          <ActorCarousel
+            data={selectedMovie?.actors?.map((name) => ({
+              first_name: name.split(" ")[0],
+              last_name: name.split(" ").slice(1).join(" "),
+              total_movies: 0,
+            }))}
+            cardScale={100}
+            cardsShowing="basis-1/3"
+            CardComponent={SmallActorCard}
+          />
+        </div>
       </div>
     </div>
   );

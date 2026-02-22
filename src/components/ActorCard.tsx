@@ -1,17 +1,16 @@
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "./ui/skeleton";
+import ActorDialog from "./ActorDialog";
 
 export default function ActorCard(props: {
   index: number;
   title?: string;
   scale: number;
+  id?: number;
 }) {
-  return (
+  const card = (
     <Card
       className={`relative w-full max-w-sm overflow-hidden pt-0 hover cursor-pointer scale-${props.scale}`}
-      onClick={() => {
-        console.log("CLICKEd");
-      }}
     >
       <div
         className={
@@ -29,7 +28,6 @@ export default function ActorCard(props: {
         )}
       </div>
 
-      {/*<Skeleton className="" number={props.index} />*/}
       <CardHeader>
         {props.title && <CardTitle>{props.title}</CardTitle>}
         {!props.title && (
@@ -37,12 +35,24 @@ export default function ActorCard(props: {
             <Skeleton className="h-4 w-3/4" />
             <Skeleton className="h-4 w-full" />
           </div>
-        )}{" "}
-        {/*<CardDescription>{props.index}</CardDescription>*/}
+        )}
       </CardHeader>
-      {/*<CardFooter></CardFooter>*/}
     </Card>
   );
+
+  if (props.id && props.title) {
+    return (
+      <ActorDialog
+        actorId={props.id}
+        name={props.title}
+        totalMovies={props.index}
+      >
+        {card}
+      </ActorDialog>
+    );
+  }
+
+  return card;
 }
 
 // const frameworks = [
