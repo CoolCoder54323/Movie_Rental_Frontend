@@ -461,7 +461,7 @@ export default function Customer() {
 
           <div className="border-t pt-4">
             <h3 className="font-bold mb-2">Rental History</h3>
-            <div className="flex flex-col gap-2 max-h-96 overflow-y-auto">
+            <div className="flex flex-col gap-2 max-h-200 overflow-y-auto">
               {!rentals &&
                 Array.from({ length: 3 }).map((_, i) => (
                   <Skeleton key={i} className="h-12 w-full" />
@@ -470,8 +470,8 @@ export default function Customer() {
                 <p className="text-muted-foreground text-sm">No rentals</p>
               )}
               {rentals?.map((rental) => (
-                <Card key={rental.rental_id} className="p-3">
-                  <div className="flex justify-between items-center">
+                <Card key={rental.rental_id} className="p-3 shrink-0">
+                  <div className="flex justify-between items-start gap-2">
                     <div className="flex-1">
                       <p className="font-medium text-sm">{rental.title}</p>
                       <p className="text-xs text-muted-foreground">
@@ -485,7 +485,9 @@ export default function Customer() {
                     {!rental.return_date && (
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button size="sm">Return</Button>
+                          <Button size="sm" className="shrink-0">
+                            Return
+                          </Button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                           <AlertDialogHeader>
